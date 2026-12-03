@@ -1,0 +1,424 @@
+{
+  "themes": {
+    "algorithmique": "Algorithmique",
+    "reseaux": "Réseaux informatiques"
+  },
+  "questions": [
+    {
+      "id": "algo-01",
+      "theme": "algorithmique",
+      "enonce": "Qu'est-ce qu'un algorithme ?",
+      "propositions": [
+        "Un langage de programmation",
+        "Une suite finie et ordonnée d'instructions permettant de résoudre un problème",
+        "Un composant matériel de l'ordinateur",
+        "Un logiciel de dessin"
+      ],
+      "bonneReponse": 1,
+      "explication": "Un algorithme est une suite finie et ordonnée d'instructions qui décrit comment résoudre un problème, indépendamment de tout langage de programmation."
+    },
+    {
+      "id": "algo-02",
+      "theme": "algorithmique",
+      "enonce": "Quelle est la complexité de la recherche dichotomique dans un tableau trié de n éléments ?",
+      "propositions": [
+        "O(n)",
+        "O(n²)",
+        "O(log n)",
+        "O(1)"
+      ],
+      "bonneReponse": 2,
+      "explication": "La recherche dichotomique divise l'espace de recherche par deux à chaque étape : il faut donc au maximum log₂(n) comparaisons, d'où une complexité O(log n)."
+    },
+    {
+      "id": "algo-03",
+      "theme": "algorithmique",
+      "enonce": "Dans la plupart des langages de programmation, à quel indice commence un tableau ?",
+      "propositions": [
+        "À l'indice 1",
+        "À l'indice 0",
+        "À l'indice -1",
+        "À l'indice de la taille du tableau"
+      ],
+      "bonneReponse": 1,
+      "explication": "Dans la plupart des langages (C, Java, JavaScript, Python…), le premier élément d'un tableau se trouve à l'indice 0."
+    },
+    {
+      "id": "algo-04",
+      "theme": "algorithmique",
+      "enonce": "Quelle structure de données fonctionne selon le principe LIFO (« dernier arrivé, premier sorti ») ?",
+      "propositions": [
+        "La file",
+        "Le tableau",
+        "La pile",
+        "La liste chaînée"
+      ],
+      "bonneReponse": 2,
+      "explication": "La pile (stack) suit le principe LIFO : le dernier élément empilé est le premier à être dépilé, comme une pile d'assiettes."
+    },
+    {
+      "id": "algo-05",
+      "theme": "algorithmique",
+      "enonce": "Quelle structure de données fonctionne selon le principe FIFO (« premier arrivé, premier sorti ») ?",
+      "propositions": [
+        "La file",
+        "La pile",
+        "L'arbre binaire",
+        "Le graphe"
+      ],
+      "bonneReponse": 0,
+      "explication": "La file (queue) suit le principe FIFO : le premier élément entré est le premier à sortir, comme une file d'attente au guichet."
+    },
+    {
+      "id": "algo-06",
+      "theme": "algorithmique",
+      "enonce": "Quelle est la complexité du tri à bulles dans le pire des cas ?",
+      "propositions": [
+        "O(n)",
+        "O(n log n)",
+        "O(n²)",
+        "O(log n)"
+      ],
+      "bonneReponse": 2,
+      "explication": "Le tri à bulles compare les éléments deux à deux avec deux boucles imbriquées : dans le pire des cas, il effectue de l'ordre de n × n comparaisons, soit O(n²)."
+    },
+    {
+      "id": "algo-07",
+      "theme": "algorithmique",
+      "enonce": "Qu'est-ce qui est indispensable dans une fonction récursive pour éviter une exécution infinie ?",
+      "propositions": [
+        "Une boucle for",
+        "Une condition d'arrêt (cas de base)",
+        "Un tableau",
+        "Une variable globale"
+      ],
+      "bonneReponse": 1,
+      "explication": "Une fonction récursive s'appelle elle-même : sans condition d'arrêt (cas de base), elle s'appellerait indéfiniment et provoquerait un débordement de pile."
+    },
+    {
+      "id": "algo-08",
+      "theme": "algorithmique",
+      "enonce": "Que vaut l'expression 17 modulo 5 (reste de la division entière de 17 par 5) ?",
+      "propositions": [
+        "3",
+        "2",
+        "3.4",
+        "0"
+      ],
+      "bonneReponse": 1,
+      "explication": "17 = 5 × 3 + 2. Le reste de la division entière de 17 par 5 est donc 2."
+    },
+    {
+      "id": "algo-09",
+      "theme": "algorithmique",
+      "enonce": "Quelle est la complexité de la recherche séquentielle (linéaire) dans un tableau de n éléments, dans le pire des cas ?",
+      "propositions": [
+        "O(1)",
+        "O(log n)",
+        "O(n)",
+        "O(n²)"
+      ],
+      "bonneReponse": 2,
+      "explication": "La recherche séquentielle parcourt les éléments un par un : dans le pire des cas (élément absent ou en dernière position), elle effectue n comparaisons, soit O(n)."
+    },
+    {
+      "id": "algo-10",
+      "theme": "algorithmique",
+      "enonce": "Quelle affirmation décrit correctement une variable locale ?",
+      "propositions": [
+        "Elle est accessible depuis n'importe quelle partie du programme",
+        "Elle n'existe que dans le bloc (fonction) où elle est déclarée",
+        "Elle conserve sa valeur même après la fin du programme",
+        "Elle ne peut jamais changer de valeur"
+      ],
+      "bonneReponse": 1,
+      "explication": "Une variable locale est déclarée à l'intérieur d'une fonction ou d'un bloc : sa portée se limite à ce bloc et elle est détruite à la fin de celui-ci."
+    },
+    {
+      "id": "algo-11",
+      "theme": "algorithmique",
+      "enonce": "Que mesure la complexité en espace d'un algorithme ?",
+      "propositions": [
+        "Le temps d'exécution de l'algorithme",
+        "La quantité de mémoire utilisée en fonction de la taille des données",
+        "Le nombre de lignes du programme",
+        "La taille du fichier source"
+      ],
+      "bonneReponse": 1,
+      "explication": "La complexité en espace mesure la quantité de mémoire nécessaire à l'exécution de l'algorithme en fonction de la taille n des données d'entrée."
+    },
+    {
+      "id": "algo-12",
+      "theme": "algorithmique",
+      "enonce": "Dans un algorithme, que permet une structure conditionnelle (si … alors … sinon) ?",
+      "propositions": [
+        "Répéter une instruction un certain nombre de fois",
+        "Exécuter des instructions différentes selon qu'une condition est vraie ou fausse",
+        "Stocker plusieurs valeurs dans une variable",
+        "Arrêter immédiatement le programme"
+      ],
+      "bonneReponse": 1,
+      "explication": "La structure conditionnelle teste une condition : si elle est vraie, un bloc d'instructions est exécuté ; sinon, c'est le bloc alternatif (ou rien)."
+    },
+    {
+      "id": "algo-13",
+      "theme": "algorithmique",
+      "enonce": "Quelle boucle est la plus adaptée lorsqu'on ne connaît pas à l'avance le nombre de répétitions ?",
+      "propositions": [
+        "La boucle for",
+        "La boucle tant que (while)",
+        "La boucle foreach",
+        "Aucune boucle ne le permet"
+      ],
+      "bonneReponse": 1,
+      "explication": "La boucle « tant que » répète les instructions tant qu'une condition reste vraie : elle est idéale quand le nombre d'itérations dépend d'une condition imprévisible."
+    },
+    {
+      "id": "algo-14",
+      "theme": "algorithmique",
+      "enonce": "Que signifie la notation O(1) ?",
+      "propositions": [
+        "L'algorithme ne s'exécute jamais",
+        "Le temps d'exécution est constant, quelle que soit la taille des données",
+        "L'algorithme parcourt une seule fois les données",
+        "L'algorithme utilise une seule variable"
+      ],
+      "bonneReponse": 1,
+      "explication": "O(1) signifie « complexité constante » : le nombre d'opérations ne dépend pas de la taille n des données, comme l'accès direct à un élément de tableau par son indice."
+    },
+    {
+      "id": "algo-15",
+      "theme": "algorithmique",
+      "enonce": "Quel est le rôle du pseudocode ?",
+      "propositions": [
+        "Exécuter directement le programme sur l'ordinateur",
+        "Décrire un algorithme en langage naturel structuré, indépendamment de tout langage",
+        "Compresser le code source",
+        "Traduire le programme en langage machine"
+      ],
+      "bonneReponse": 1,
+      "explication": "Le pseudocode décrit l'algorithme avec des mots proches du langage naturel et une structure proche de la programmation, sans la syntaxe stricte d'un langage."
+    },
+    {
+      "id": "algo-16",
+      "theme": "algorithmique",
+      "enonce": "On exécute l'algorithme suivant : x ← 3 ; x ← x + 2 ; x ← x * 4. Quelle est la valeur finale de x ?",
+      "propositions": [
+        "14",
+        "20",
+        "24",
+        "9"
+      ],
+      "bonneReponse": 1,
+      "explication": "x ← 3, puis x ← 3 + 2 = 5, puis x ← 5 × 4 = 20. La valeur finale de x est 20."
+    },
+    {
+      "id": "res-01",
+      "theme": "reseaux",
+      "enonce": "Quel service permet de trouver l'adresse IP associée à un nom de domaine ?",
+      "propositions": [
+        "DHCP",
+        "DNS",
+        "FTP",
+        "SMTP"
+      ],
+      "bonneReponse": 1,
+      "explication": "Le DNS (Domain Name System) permet notamment de rechercher l'adresse IP associée à un nom de domaine, comme un annuaire téléphonique d'Internet."
+    },
+    {
+      "id": "res-02",
+      "theme": "reseaux",
+      "enonce": "Sur quel port le protocole HTTP fonctionne-t-il par défaut ?",
+      "propositions": [
+        "Le port 21",
+        "Le port 25",
+        "Le port 80",
+        "Le port 443"
+      ],
+      "bonneReponse": 2,
+      "explication": "HTTP utilise par défaut le port 80. Le port 443 est celui de HTTPS, le port 21 celui de FTP et le port 25 celui de SMTP."
+    },
+    {
+      "id": "res-03",
+      "theme": "reseaux",
+      "enonce": "Combien de couches comporte le modèle OSI ?",
+      "propositions": [
+        "4 couches",
+        "5 couches",
+        "7 couches",
+        "8 couches"
+      ],
+      "bonneReponse": 2,
+      "explication": "Le modèle OSI comporte 7 couches : physique, liaison de données, réseau, transport, session, présentation et application."
+    },
+    {
+      "id": "res-04",
+      "theme": "reseaux",
+      "enonce": "Quel protocole attribue automatiquement une adresse IP à une machine qui rejoint un réseau ?",
+      "propositions": [
+        "DNS",
+        "DHCP",
+        "HTTP",
+        "POP"
+      ],
+      "bonneReponse": 1,
+      "explication": "DHCP (Dynamic Host Configuration Protocol) attribue automatiquement les paramètres IP (adresse, masque, passerelle, DNS) aux machines d'un réseau."
+    },
+    {
+      "id": "res-05",
+      "theme": "reseaux",
+      "enonce": "Quelle est la principale différence entre TCP et UDP ?",
+      "propositions": [
+        "TCP est connecté et fiable, UDP est non connecté et plus rapide",
+        "TCP est plus rapide car il ne vérifie rien",
+        "UDP garantit la livraison des paquets, pas TCP",
+        "Il n'y a aucune différence"
+      ],
+      "bonneReponse": 0,
+      "explication": "TCP établit une connexion et garantit la livraison ordonnée des données (fiabilité), tandis qu'UDP envoie les données sans vérification, ce qui est plus rapide mais moins fiable."
+    },
+    {
+      "id": "res-06",
+      "theme": "reseaux",
+      "enonce": "Quel équipement interconnecte des réseaux différents et achemine les paquets vers leur destination ?",
+      "propositions": [
+        "Le commutateur (switch)",
+        "Le concentrateur (hub)",
+        "Le routeur",
+        "Le point d'accès Wi-Fi"
+      ],
+      "bonneReponse": 2,
+      "explication": "Le routeur interconnecte des réseaux différents (par exemple le réseau local et Internet) et choisit la route que suivront les paquets grâce à sa table de routage."
+    },
+    {
+      "id": "res-07",
+      "theme": "reseaux",
+      "enonce": "Qu'est-ce qu'une adresse MAC ?",
+      "propositions": [
+        "Une adresse logicielle attribuée par le système d'exploitation",
+        "Un identifiant physique unique gravé dans la carte réseau",
+        "Une adresse qui change à chaque connexion Internet",
+        "Le nom de l'ordinateur sur le réseau"
+      ],
+      "bonneReponse": 1,
+      "explication": "L'adresse MAC est un identifiant physique unique associé à la carte réseau, utilisé au niveau de la couche liaison de données (couche 2 du modèle OSI)."
+    },
+    {
+      "id": "res-08",
+      "theme": "reseaux",
+      "enonce": "Quel protocole est utilisé pour envoyer du courrier électronique ?",
+      "propositions": [
+        "SMTP",
+        "FTP",
+        "HTTP",
+        "SNMP"
+      ],
+      "bonneReponse": 0,
+      "explication": "SMTP (Simple Mail Transfer Protocol) est le protocole d'envoi du courrier électronique. POP et IMAP servent, eux, à la réception."
+    },
+    {
+      "id": "res-09",
+      "theme": "reseaux",
+      "enonce": "À quoi sert la commande « ping » ?",
+      "propositions": [
+        "À télécharger un fichier",
+        "À tester la connectivité avec une machine distante et mesurer le temps de réponse",
+        "À attribuer une adresse IP",
+        "À chiffrer les communications"
+      ],
+      "bonneReponse": 1,
+      "explication": "Ping envoie des paquets ICMP à une machine distante pour vérifier qu'elle est joignable et mesurer le temps d'aller-retour des paquets."
+    },
+    {
+      "id": "res-10",
+      "theme": "reseaux",
+      "enonce": "Quelle plage d'adresses est une plage d'adresses IP privées ?",
+      "propositions": [
+        "8.8.8.0 à 8.8.8.255",
+        "192.168.0.0 à 192.168.255.255",
+        "120.0.0.0 à 130.255.255.255",
+        "255.0.0.0 à 255.255.255.255"
+      ],
+      "bonneReponse": 1,
+      "explication": "Les plages privées sont 10.0.0.0/8, 172.16.0.0/12 et 192.168.0.0/16. Elles sont réservées aux réseaux locaux et ne sont pas routées sur Internet."
+    },
+    {
+      "id": "res-11",
+      "theme": "reseaux",
+      "enonce": "À quoi sert le masque de sous-réseau ?",
+      "propositions": [
+        "À masquer l'adresse IP des pirates",
+        "À séparer la partie réseau de la partie machine dans une adresse IP",
+        "À accélérer la connexion Internet",
+        "À attribuer les adresses MAC"
+      ],
+      "bonneReponse": 1,
+      "explication": "Le masque de sous-réseau (ex. 255.255.255.0) indique quelle partie de l'adresse IP identifie le réseau et quelle partie identifie la machine (l'hôte)."
+    },
+    {
+      "id": "res-12",
+      "theme": "reseaux",
+      "enonce": "Quel protocole est conçu pour transférer des fichiers entre deux machines ?",
+      "propositions": [
+        "FTP",
+        "SMTP",
+        "DNS",
+        "DHCP"
+      ],
+      "bonneReponse": 0,
+      "explication": "FTP (File Transfer Protocol) est le protocole historique de transfert de fichiers. Il utilise les ports 20 et 21."
+    },
+    {
+      "id": "res-13",
+      "theme": "reseaux",
+      "enonce": "Que signifie le « S » dans HTTPS ?",
+      "propositions": [
+        "Simple",
+        "Secure : la communication est chiffrée grâce à TLS",
+        "Serveur",
+        "Standard"
+      ],
+      "bonneReponse": 1,
+      "explication": "HTTPS (HTTP Secure) chiffre la communication entre le navigateur et le serveur grâce au protocole TLS, ce qui protège les données échangées."
+    },
+    {
+      "id": "res-14",
+      "theme": "reseaux",
+      "enonce": "Qu'est-ce que la passerelle par défaut (default gateway) ?",
+      "propositions": [
+        "Le premier ordinateur du réseau",
+        "L'équipement par lequel les machines d'un réseau local communiquent avec l'extérieur",
+        "Un logiciel antivirus",
+        "Le câble principal du réseau"
+      ],
+      "bonneReponse": 1,
+      "explication": "La passerelle par défaut est l'équipement (souvent le routeur) vers lequel les machines du réseau local envoient les paquets destinés à d'autres réseaux, comme Internet."
+    },
+    {
+      "id": "res-15",
+      "theme": "reseaux",
+      "enonce": "Dans le modèle OSI, à quelle couche appartiennent les protocoles TCP et UDP ?",
+      "propositions": [
+        "La couche application",
+        "La couche réseau",
+        "La couche transport",
+        "La couche physique"
+      ],
+      "bonneReponse": 2,
+      "explication": "TCP et UDP appartiennent à la couche transport (couche 4), qui assure la communication de bout en bout entre les applications."
+    },
+    {
+      "id": "res-16",
+      "theme": "reseaux",
+      "enonce": "Quel avantage principal a un commutateur (switch) par rapport à un concentrateur (hub) ?",
+      "propositions": [
+        "Il est moins cher",
+        "Il envoie les données uniquement au port du destinataire, au lieu de les diffuser à tous",
+        "Il ne nécessite aucun câble",
+        "Il augmente la vitesse d'Internet"
+      ],
+      "bonneReponse": 1,
+      "explication": "Le concentrateur diffuse chaque message à tous les ports, alors que le commutateur apprend les adresses MAC et n'envoie les données qu'au destinataire, ce qui réduit les collisions."
+    }
+  ]
+}

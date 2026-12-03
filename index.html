@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <!-- Exercice 2 - QCM interactif en informatique
+       Licence 2 MIAGE - JavaScript et jQuery
+
+       La page fonctionne en « écrans » : plusieurs blocs <section>
+       existent, mais un seul est visible à la fois. JavaScript affiche
+       l'écran voulu et cache les autres (attribut hidden) :
+       choix du thème, puis le QCM, puis le résultat avec le corrigé,
+       plus une boîte de dialogue pour confirmer la remise. -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QCM Informatique — Révisez vos cours</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="entete">
+    <h1>QCM Informatique</h1>
+    <p class="sous-titre">Révisez vos cours — 10 questions tirées au hasard</p>
+  </header>
+
+  <main class="conteneur">
+
+    <!-- Message d'erreur si questions.json ne peut pas être chargé.
+         Le sujet impose un message explicite dans ce cas. -->
+    <p id="message-erreur" class="message-erreur" hidden></p>
+
+    <!-- ÉCRAN 1 : CHOIX DU THÈME -->
+    <section id="ecran-themes" class="ecran">
+      <h2>Choisissez un thème</h2>
+      <p class="indication">
+        Chaque tentative tire <strong>10 questions au hasard</strong>, sans doublon,
+        parmi la banque de questions du thème.
+      </p>
+
+      <!-- Les cartes de thèmes sont générées par JavaScript à partir
+           des thèmes trouvés dans questions.json -->
+      <div id="cartes-themes" class="cartes-themes"></div>
+
+      <!-- Le sujet demande : « l'étudiant sélectionne un thème,
+           puis clique sur Commencer ». Le bouton est désactivé tant
+           qu'aucun thème n'est choisi. -->
+      <button type="button" id="btn-commencer" class="btn btn-valider btn-commencer" disabled>
+        Commencer
+      </button>
+
+      <!-- Extension facultative : historique des tentatives,
+           enregistré dans le navigateur (localStorage) -->
+      <div id="bloc-historique" class="bloc-historique" hidden>
+        <h3>Historique de vos tentatives</h3>
+        <ul id="liste-historique" class="liste-historique"></ul>
+        <button type="button" id="btn-effacer-historique" class="btn btn-discret">
+          Effacer l'historique
+        </button>
+      </div>
+    </section>
+
+    <!-- ÉCRAN 2 : LE QCM -->
+    <section id="ecran-qcm" class="ecran" hidden>
+
+      <!-- Barre de progression : le sujet demande d'indiquer le numéro
+           de la question et le nombre de réponses données,
+           par exemple « Question 6 sur 10 — 4 réponses données ». -->
+      <div class="barre-progression">
+        <span id="texte-progression" class="texte-progression"></span>
+        <div class="piste-progression">
+          <!-- Ce div interne grandit en largeur (%) au fil du QCM -->
+          <div id="remplissage-progression" class="remplissage-progression"></div>
+        </div>
+      </div>
+
+      <!-- La question et ses propositions -->
+      <article class="carte-question">
+        <h2 id="texte-question"></h2>
+
+        <!-- Le <fieldset> regroupe les boutons radio. Chaque proposition
+             est un input type="radio" : une seule case cochable à la fois
+             grâce au même attribut name="proposition". -->
+        <fieldset id="propositions" class="propositions">
+          <legend class="visuellement-cache">Propositions de réponse</legend>
+        </fieldset>
+      </article>
+
+      <!-- Navigation : Précédent / Suivant / Terminer -->
+      <nav class="navigation-qcm">
+        <button type="button" id="btn-precedent" class="btn btn-secondaire">
+          ← Précédent
+        </button>
+        <button type="button" id="btn-suivant" class="btn btn-primaire">
+          Suivant →
+        </button>
+        <!-- Le bouton « Terminer » n'apparaît qu'à la dernière question -->
+        <button type="button" id="btn-terminer" class="btn btn-valider" hidden>
+          Terminer la tentative
+        </button>
+      </nav>
+
+      <!-- Bouton discret pour abandonner et revenir au choix des thèmes -->
+      <button type="button" id="btn-abandonner" class="btn btn-discret">
+        Abandonner et revenir aux thèmes
+      </button>
+    </section>
+
+    <!-- ÉCRAN 3 : RÉSULTAT ET CORRIGÉ -->
+    <section id="ecran-resultat" class="ecran" hidden>
+      <h2>Résultat</h2>
+
+      <!-- Score final, par exemple « 7 / 10 » -->
+      <div class="carte-score">
+        <span id="score-final" class="score-final"></span>
+        <p id="appreciation" class="appreciation"></p>
+      </div>
+
+      <h3>Corrigé détaillé</h3>
+      <!-- Le corrigé est construit par JavaScript : pour chaque question,
+           la réponse donnée, la bonne réponse et l'explication. -->
+      <div id="corrige" class="corrige"></div>
+
+      <!-- Actions après le résultat : le sujet demande de pouvoir
+           relancer le même thème (nouveau tirage) ou revenir
+           au choix des thèmes. -->
+      <div class="actions-resultat">
+        <button type="button" id="btn-recommencer-theme" class="btn btn-primaire">
+          Recommencer ce thème
+        </button>
+        <button type="button" id="btn-retour-themes" class="btn btn-secondaire">
+          Choisir un autre thème
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ BOÎTE DE DIALOGUE DE CONFIRMATION ============
+         Quand l'étudiant clique sur « Terminer » alors que des
+         questions sont sans réponse, le sujet impose un message
+         indiquant leur nombre et permettant de revenir au QCM
+         ou de confirmer la remise.
+         On utilise l'élément HTML natif <dialog>, conçu pour cela. -->
+    <dialog id="dialogue-confirmation" class="dialogue">
+      <p id="texte-confirmation"></p>
+      <div class="actions-dialogue">
+        <button type="button" id="btn-revenir-qcm" class="btn btn-secondaire">
+          Revenir au QCM
+        </button>
+        <button type="button" id="btn-confirmer-remise" class="btn btn-valider">
+          Confirmer la remise
+        </button>
+      </div>
+    </dialog>
+
+  </main>
+
+  <footer class="pied-de-page">
+    <p>Projet JavaScript — Licence 2 MIAGE — Institut Universitaire d'Abidjan</p>
+  </footer>
+
+  <!-- Le script est en fin de body : le HTML est entièrement chargé
+       avant que JavaScript ne recherche les éléments. -->
+  <script src="app.js"></script>
+</body>
+</html>
