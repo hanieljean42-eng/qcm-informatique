@@ -44,6 +44,8 @@ FONCTIONNALITÉS
 - Corrigé avec la réponse donnée la bonne réponse et une explication
 - Recommencer le même thème avec un nouveau tirage ou choisir un autre thème
 - Message d'erreur si le fichier questions.json ne peut pas être chargé
+- Interface moderne avec animations fluides et anneau de score animé
+- Barre de progression animée et message d'appréciation selon le score
 
 
 SCÉNARIO DE DÉMONSTRATION
