@@ -60,10 +60,17 @@ SCÉNARIO DE DÉMONSTRATION
 
 FICHIERS
 
-- index.html : les 3 écrans et la boîte de dialogue
+- index.html : les 3 écrans la boîte de dialogue et toute la logique javascript
 - style.css : la présentation
-- app.js : toute la logique de l'application
 - questions.json : les questions avec id theme enonce propositions bonneReponse explication
+
+
+NOTE SUR LA STRUCTURE
+
+Le javascript est intégré directement dans la page html car les
+messageries bloquent les fichiers js envoyés en pièce jointe pour des
+raisons de sécurité. Cette intégration ne change rien au fonctionnement
+de l'application.
 
 
 AJOUTER DES QUESTIONS
