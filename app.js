@@ -1,20 +1,14 @@
-// Nombre de questions tirées au hasard à chaque tentative
 const nombreQuestionsTirees = 10;
-
-// Lettres affichées devant les quatre propositions
 const lettres = ["A", "B", "C", "D"];
 
-// Données chargées depuis le fichier json
 let themes = {};
 let banqueQuestions = [];
 
-// Données de la tentative en cours
 let themeChoisi = null;
 let questionsTentative = [];
 let reponses = [];
 let indexCourant = 0;
 
-// Raccourcis vers les éléments html de la page
 const messageErreur = document.getElementById("message-erreur");
 const conteneurCartesThemes = document.getElementById("cartes-themes");
 const btnCommencer = document.getElementById("btn-commencer");
@@ -27,9 +21,9 @@ const btnTerminer = document.getElementById("btn-terminer");
 const dialogueConfirmation = document.getElementById("dialogue-confirmation");
 const texteConfirmation = document.getElementById("texte-confirmation");
 const scoreFinal = document.getElementById("score-final");
+const appreciation = document.getElementById("appreciation");
 const blocCorrige = document.getElementById("corrige");
 
-// Charge les questions du fichier json puis crée les cartes des thèmes
 fetch("questions.json")
   .then(function (reponse) {
     return reponse.json();
@@ -43,7 +37,6 @@ fetch("questions.json")
     messageErreur.hidden = false;
   });
 
-// Affiche un seul écran et cache les deux autres
 function afficherEcran(nom) {
   document.getElementById("ecran-themes").hidden = true;
   document.getElementById("ecran-qcm").hidden = true;
@@ -51,15 +44,16 @@ function afficherEcran(nom) {
   document.getElementById("ecran-" + nom).hidden = false;
 }
 
-// Crée une carte cliquable pour chaque thème du fichier json
 function creerCartesThemes() {
+  let position = 0;
   for (const codeTheme in themes) {
     const carte = document.createElement("button");
     carte.type = "button";
     carte.className = "carte-theme";
     carte.textContent = themes[codeTheme];
+    carte.style.animationDelay = position * 100 + "ms";
+    position++;
 
-    // Clic sur une carte la sélectionne et active le bouton commencer
     carte.addEventListener("click", function () {
       themeChoisi = codeTheme;
       conteneurCartesThemes
@@ -75,11 +69,9 @@ function creerCartesThemes() {
   }
 }
 
-// Mélange une copie du tableau avec le tirage de fisher yates
 function melanger(tableau) {
   const copie = tableau.slice();
   for (let i = copie.length - 1; i > 0; i--) {
-    // La position j est tirée au hasard entre le début et la position i
     const j = Math.floor(Math.random() * (i + 1));
     const temporaire = copie[i];
     copie[i] = copie[j];
@@ -88,17 +80,12 @@ function melanger(tableau) {
   return copie;
 }
 
-// Démarre une tentative avec dix questions tirées au hasard
 function commencerTentative() {
-  // Garde seulement les questions du thème choisi
   const questionsDuTheme = banqueQuestions.filter(function (question) {
     return question.theme === themeChoisi;
   });
 
-  // Mélange puis prend les dix premières donc sans doublon
   questionsTentative = melanger(questionsDuTheme).slice(0, nombreQuestionsTirees);
-
-  // Réinitialise les réponses et la position avant de commencer
   reponses = new Array(questionsTentative.length).fill(null);
   indexCourant = 0;
 
@@ -106,31 +93,33 @@ function commencerTentative() {
   afficherEcran("qcm");
 }
 
-// Affiche la question courante et ses quatre propositions
 function afficherQuestion() {
   const question = questionsTentative[indexCourant];
   texteQuestion.textContent = indexCourant + 1 + ". " + question.enonce;
 
-  // Vide les propositions de la question précédente
+  texteQuestion.animate(
+    [
+      { opacity: 0, transform: "translateY(10px)" },
+      { opacity: 1, transform: "translateY(0)" },
+    ],
+    { duration: 250, easing: "ease-out" }
+  );
+
   blocPropositions.innerHTML = "";
 
   question.propositions.forEach(function (texteProposition, indice) {
-    // Le label contient le radio ce qui rend toute la ligne cliquable
     const label = document.createElement("label");
     label.className = "proposition";
 
     const input = document.createElement("input");
     input.type = "radio";
-    // Même name pour les quatre radios donc un seul choix possible
     input.name = "proposition";
     input.value = indice;
 
-    // Recoche la réponse déjà donnée quand on revient sur la question
     if (reponses[indexCourant] === indice) {
       input.checked = true;
     }
 
-    // Mémorise le choix dès que la proposition est cochée
     input.addEventListener("change", function () {
       reponses[indexCourant] = indice;
       mettreAJourProgression();
@@ -153,7 +142,6 @@ function afficherQuestion() {
   mettreAJourNavigation();
 }
 
-// Affiche le numéro de la question et le nombre de réponses données
 function mettreAJourProgression() {
   const nombreReponses = reponses.filter(function (reponse) {
     return reponse !== null;
@@ -165,7 +153,6 @@ function mettreAJourProgression() {
     (nombreReponses > 1 ? " réponses données" : " réponse donnée");
 }
 
-// Active ou cache les boutons selon la position dans le qcm
 function mettreAJourNavigation() {
   const estDerniere = indexCourant === questionsTentative.length - 1;
   btnPrecedent.disabled = indexCourant === 0;
@@ -173,7 +160,6 @@ function mettreAJourNavigation() {
   btnTerminer.hidden = !estDerniere;
 }
 
-// Passe à la question suivante si elle existe
 function questionSuivante() {
   if (indexCourant < questionsTentative.length - 1) {
     indexCourant = indexCourant + 1;
@@ -181,7 +167,6 @@ function questionSuivante() {
   }
 }
 
-// Revient à la question précédente si elle existe
 function questionPrecedente() {
   if (indexCourant > 0) {
     indexCourant = indexCourant - 1;
@@ -189,7 +174,6 @@ function questionPrecedente() {
   }
 }
 
-// Ouvre la confirmation si des questions sont restées sans réponse
 function verifierFinTentative() {
   const nombreSansReponse = reponses.filter(function (reponse) {
     return reponse === null;
@@ -200,7 +184,6 @@ function verifierFinTentative() {
     return;
   }
 
-  // La boîte de dialogue s'ouvre au premier plan
   texteConfirmation.textContent =
     "Il reste " + nombreSansReponse +
     (nombreSansReponse > 1 ? " questions sans réponse" : " question sans réponse") +
@@ -208,13 +191,11 @@ function verifierFinTentative() {
   dialogueConfirmation.showModal();
 }
 
-// Calcule le score et affiche le résultat avec le corrigé
 function terminerTentative() {
   if (dialogueConfirmation.open) {
     dialogueConfirmation.close();
   }
 
-  // Une bonne réponse vaut un point et une mauvaise ou absente zéro
   let score = 0;
   questionsTentative.forEach(function (question, indice) {
     if (reponses[indice] === question.bonneReponse) {
@@ -222,12 +203,31 @@ function terminerTentative() {
     }
   });
 
-  scoreFinal.textContent = score + " / " + questionsTentative.length;
+  appreciation.textContent = appreciationPourScore(score, questionsTentative.length);
   construireCorrige();
   afficherEcran("resultat");
+  animerScore(score, questionsTentative.length);
 }
 
-// Construit le corrigé avec la réponse donnée la bonne réponse et l'explication
+function appreciationPourScore(score, total) {
+  const proportion = score / total;
+  if (proportion === 1) return "Score parfait, excellent travail !";
+  if (proportion >= 0.8) return "Très bon résultat, bravo !";
+  if (proportion >= 0.5) return "Pas mal ! Encore quelques révisions.";
+  return "Courage ! Relisez le corrigé et réessayez.";
+}
+
+function animerScore(score, total) {
+  let nombreAffiche = 0;
+  const minuteur = setInterval(function () {
+    scoreFinal.textContent = nombreAffiche + " / " + total;
+    if (nombreAffiche >= score) {
+      clearInterval(minuteur);
+    }
+    nombreAffiche++;
+  }, 120);
+}
+
 function construireCorrige() {
   blocCorrige.innerHTML = "";
 
@@ -242,6 +242,7 @@ function construireCorrige() {
 
     const bloc = document.createElement("div");
     bloc.className = "question-corrigee " + (estCorrecte ? "correcte" : "incorrecte");
+    bloc.style.animationDelay = indice * 80 + "ms";
 
     bloc.innerHTML =
       "<p class='enonce-corrige'>" + (indice + 1) + ". " + question.enonce + "</p>" +
@@ -255,7 +256,6 @@ function construireCorrige() {
   });
 }
 
-// Remet tout à zéro et retourne au choix des thèmes
 function retournerAuxThemes() {
   themeChoisi = null;
   questionsTentative = [];
@@ -272,7 +272,6 @@ function retournerAuxThemes() {
   afficherEcran("themes");
 }
 
-// Branchement des événements sur les boutons
 btnCommencer.addEventListener("click", commencerTentative);
 btnSuivant.addEventListener("click", questionSuivante);
 btnPrecedent.addEventListener("click", questionPrecedente);
@@ -283,6 +282,5 @@ document.getElementById("btn-revenir-qcm").addEventListener("click", function ()
   dialogueConfirmation.close();
 });
 
-// Recommencer relance un nouveau tirage car le thème est toujours choisi
 document.getElementById("btn-recommencer-theme").addEventListener("click", commencerTentative);
 document.getElementById("btn-retour-themes").addEventListener("click", retournerAuxThemes);

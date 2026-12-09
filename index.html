@@ -13,16 +13,13 @@
     <p class="sous-titre">Révisez vos cours — 10 questions tirées au hasard</p>
   </header>
 
-  <!-- Plusieurs écrans existent mais un seul est visible à la fois -->
   <main class="conteneur">
 
-    <!-- Message affiché par javascript si le fichier json ne charge pas -->
     <p id="message-erreur" class="message-erreur" hidden>
       Impossible de charger le fichier questions.json. Vérifiez que le projet
       est lancé avec un serveur HTTP local (voir README.md).
     </p>
 
-    <!-- Écran du choix du thème -->
     <section id="ecran-themes" class="ecran">
       <h2>Choisissez un thème</h2>
       <p class="indication">
@@ -30,29 +27,22 @@
         parmi la banque de questions du thème.
       </p>
 
-      <!-- Cartes des thèmes générées par javascript -->
       <div id="cartes-themes" class="cartes-themes"></div>
 
-      <!-- Bouton désactivé tant qu'aucun thème n'est choisi -->
       <button type="button" id="btn-commencer" class="btn btn-valider btn-commencer" disabled>
         Commencer
       </button>
     </section>
 
-    <!-- Écran du qcm -->
     <section id="ecran-qcm" class="ecran" hidden>
 
-      <!-- Texte de progression demandé par le sujet -->
       <p id="texte-progression" class="texte-progression"></p>
 
       <article class="carte-question">
         <h2 id="texte-question"></h2>
-
-        <!-- Propositions en boutons radio générées par javascript -->
         <div id="propositions" class="propositions"></div>
       </article>
 
-      <!-- Navigation entre les questions -->
       <nav class="navigation-qcm">
         <button type="button" id="btn-precedent" class="btn btn-secondaire">
           ← Précédent
@@ -60,25 +50,21 @@
         <button type="button" id="btn-suivant" class="btn btn-primaire">
           Suivant →
         </button>
-
-        <!-- Bouton visible seulement à la dernière question -->
         <button type="button" id="btn-terminer" class="btn btn-valider" hidden>
           Terminer la tentative
         </button>
       </nav>
     </section>
 
-    <!-- Écran du résultat et du corrigé -->
     <section id="ecran-resultat" class="ecran" hidden>
       <h2>Résultat</h2>
 
       <div class="carte-score">
         <span id="score-final" class="score-final"></span>
+        <p id="appreciation" class="appreciation"></p>
       </div>
 
       <h3>Corrigé détaillé</h3>
-
-      <!-- Corrigé construit par javascript question par question -->
       <div id="corrige" class="corrige"></div>
 
       <div class="actions-resultat">
@@ -91,7 +77,6 @@
       </div>
     </section>
 
-    <!-- Boîte de dialogue qui confirme la remise si des questions sont sans réponse -->
     <dialog id="dialogue-confirmation" class="dialogue">
       <p id="texte-confirmation"></p>
       <div class="actions-dialogue">

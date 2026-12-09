@@ -1,4 +1,3 @@
-/* Variables de couleurs réutilisables dans toute la page */
 :root {
   --couleur-principale: #1d4ed8;
   --couleur-principale-foncee: #1e3a8a;
@@ -14,13 +13,65 @@
   --ombre: 0 2px 10px rgba(29, 78, 216, 0.08);
 }
 
-/* Supprime les marges par défaut des navigateurs */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+}
+
+@keyframes descendre {
+  from {
+    opacity: 0;
+    transform: translateY(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes apparaitre {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glisser {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes grandir {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes pulsation {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(14, 122, 61, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(14, 122, 61, 0);
+  }
 }
 
 body {
@@ -33,13 +84,12 @@ body {
   flex-direction: column;
 }
 
-/* Mise en page générale */
-
 .entete {
   background: linear-gradient(135deg, var(--couleur-principale), var(--couleur-principale-foncee));
   color: white;
   text-align: center;
   padding: 1.5rem 1rem;
+  animation: descendre 0.5s ease both;
 }
 
 .entete h1 {
@@ -52,7 +102,6 @@ body {
   font-size: 0.95rem;
 }
 
-/* Contenu centré dans une colonne confortable pour lire */
 .conteneur {
   max-width: 720px;
   width: calc(100% - 2rem);
@@ -76,9 +125,12 @@ body {
   font-weight: 600;
   text-align: center;
   margin-bottom: 1rem;
+  animation: apparaitre 0.3s ease both;
 }
 
-/* Écran des thèmes */
+.ecran {
+  animation: apparaitre 0.35s ease both;
+}
 
 .ecran h2 {
   margin-bottom: 0.5rem;
@@ -95,7 +147,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* Chaque thème est un gros bouton cliquable */
 .carte-theme {
   flex: 1 1 240px;
   background: var(--couleur-carte);
@@ -108,21 +159,25 @@ body {
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--couleur-principale);
-  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s, background-color 0.2s;
+  animation: apparaitre 0.4s ease both;
 }
 
-/* La carte se soulève légèrement au survol */
 .carte-theme:hover {
   border-color: var(--couleur-principale);
   box-shadow: var(--ombre);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 
-/* La carte sélectionnée est encadrée en vert */
+.carte-theme:active {
+  transform: translateY(-1px) scale(0.98);
+}
+
 .carte-theme.selectionnee {
   border-color: var(--couleur-valider);
   background-color: #f0fdf4;
   box-shadow: var(--ombre);
+  transform: translateY(-4px);
 }
 
 .btn-commencer {
@@ -132,13 +187,16 @@ body {
   font-size: 1.05rem;
 }
 
-/* Écran du qcm */
+.btn-commencer:not(:disabled) {
+  animation: pulsation 1.8s ease-in-out infinite;
+}
 
 .texte-progression {
   display: block;
   font-weight: 600;
   margin-bottom: 1rem;
   color: var(--couleur-principale-foncee);
+  transition: opacity 0.2s;
 }
 
 .carte-question {
@@ -154,15 +212,12 @@ body {
   margin-bottom: 1.2rem;
 }
 
-/* Propositions en boutons radio */
-
 .propositions {
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
 }
 
-/* Le label contient le radio donc toute la ligne est cliquable */
 .proposition {
   display: flex;
   align-items: center;
@@ -171,14 +226,27 @@ body {
   border-radius: 8px;
   padding: 0.75rem 1rem;
   cursor: pointer;
-  transition: border-color 0.15s, background-color 0.15s;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.2s;
+  animation: glisser 0.25s ease both;
+}
+
+.proposition:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.proposition:nth-child(3) {
+  animation-delay: 0.1s;
+}
+
+.proposition:nth-child(4) {
+  animation-delay: 0.15s;
 }
 
 .proposition:hover {
   border-color: var(--couleur-principale);
+  transform: translateX(4px);
 }
 
-/* La proposition cochée est colorée grâce au sélecteur has */
 .proposition:has(input:checked) {
   border-color: var(--couleur-principale);
   background-color: #eef4ff;
@@ -191,7 +259,6 @@ body {
   flex-shrink: 0;
 }
 
-/* Lettre de la proposition dans un rond */
 .lettre-proposition {
   display: inline-flex;
   align-items: center;
@@ -204,14 +271,14 @@ body {
   font-weight: 700;
   font-size: 0.9rem;
   flex-shrink: 0;
+  transition: background-color 0.2s, color 0.2s, transform 0.2s;
 }
 
 .proposition:has(input:checked) .lettre-proposition {
   background: var(--couleur-principale);
   color: white;
+  transform: scale(1.1);
 }
-
-/* Boutons et navigation */
 
 .btn {
   padding: 0.6rem 1.2rem;
@@ -221,22 +288,24 @@ body {
   font-weight: 600;
   font-family: inherit;
   cursor: pointer;
-  transition: filter 0.15s, transform 0.1s;
+  transition: filter 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 
 .btn:hover {
   filter: brightness(1.07);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.95);
 }
 
-/* Un bouton désactivé est grisé et non cliquable */
 .btn:disabled {
   opacity: 0.45;
   cursor: not-allowed;
   transform: none;
+  box-shadow: none;
 }
 
 .btn-primaire {
@@ -261,12 +330,9 @@ body {
   flex-wrap: wrap;
 }
 
-/* Pousse le bouton terminer tout à droite */
 .navigation-qcm .btn-valider {
   margin-left: auto;
 }
-
-/* Écran des résultats */
 
 .carte-score {
   background: var(--couleur-carte);
@@ -275,15 +341,21 @@ body {
   text-align: center;
   padding: 1.5rem;
   margin: 1rem 0 1.5rem;
+  animation: grandir 0.4s ease both;
 }
 
 .score-final {
   font-size: 2.6rem;
   font-weight: 800;
   color: var(--couleur-principale);
+  display: inline-block;
+  min-width: 5ch;
 }
 
-/* Corrigé */
+.appreciation {
+  color: var(--couleur-texte-doux);
+  margin-top: 0.3rem;
+}
 
 .corrige {
   display: flex;
@@ -297,9 +369,9 @@ body {
   border-radius: 8px;
   border-left: 5px solid var(--couleur-bordure);
   padding: 1rem 1.1rem;
+  animation: apparaitre 0.35s ease both;
 }
 
-/* Bordure verte si la réponse était bonne et rouge sinon */
 .question-corrigee.correcte {
   border-left-color: var(--couleur-valider);
 }
@@ -339,8 +411,6 @@ body {
   margin-bottom: 1rem;
 }
 
-/* Boîte de dialogue de confirmation */
-
 .dialogue {
   border: none;
   border-radius: var(--rayon);
@@ -349,7 +419,10 @@ body {
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
 }
 
-/* Arrière-plan assombri derrière la boîte */
+.dialogue[open] {
+  animation: grandir 0.25s ease both;
+}
+
 .dialogue::backdrop {
   background: rgba(15, 23, 42, 0.5);
 }
@@ -366,7 +439,6 @@ body {
   flex-wrap: wrap;
 }
 
-/* Adaptation aux petits écrans */
 @media (max-width: 560px) {
   .carte-question {
     padding: 1.1rem;
