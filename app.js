@@ -1,6 +1,13 @@
 const nombreQuestionsTirees = 10;
 const lettres = ["A", "B", "C", "D"];
 
+const iconesThemes = {
+  algorithmique: "🧮",
+  reseaux: "🌐",
+};
+
+const circonferenceAnneau = 2 * Math.PI * 52;
+
 let themes = {};
 let banqueQuestions = [];
 
@@ -13,6 +20,7 @@ const messageErreur = document.getElementById("message-erreur");
 const conteneurCartesThemes = document.getElementById("cartes-themes");
 const btnCommencer = document.getElementById("btn-commencer");
 const texteProgression = document.getElementById("texte-progression");
+const remplissageProgression = document.getElementById("remplissage-progression");
 const texteQuestion = document.getElementById("texte-question");
 const blocPropositions = document.getElementById("propositions");
 const btnPrecedent = document.getElementById("btn-precedent");
@@ -22,6 +30,7 @@ const dialogueConfirmation = document.getElementById("dialogue-confirmation");
 const texteConfirmation = document.getElementById("texte-confirmation");
 const scoreFinal = document.getElementById("score-final");
 const appreciation = document.getElementById("appreciation");
+const anneauValeur = document.getElementById("anneau-valeur");
 const blocCorrige = document.getElementById("corrige");
 
 fetch("questions.json")
@@ -50,9 +59,19 @@ function creerCartesThemes() {
     const carte = document.createElement("button");
     carte.type = "button";
     carte.className = "carte-theme";
-    carte.textContent = themes[codeTheme];
     carte.style.animationDelay = position * 100 + "ms";
     position++;
+
+    const icone = document.createElement("span");
+    icone.className = "icone-theme";
+    icone.textContent = iconesThemes[codeTheme] || "📘";
+
+    const nom = document.createElement("span");
+    nom.className = "nom-theme";
+    nom.textContent = themes[codeTheme];
+
+    carte.appendChild(icone);
+    carte.appendChild(nom);
 
     carte.addEventListener("click", function () {
       themeChoisi = codeTheme;
@@ -130,6 +149,7 @@ function afficherQuestion() {
     lettre.textContent = lettres[indice];
 
     const texte = document.createElement("span");
+    texte.className = "texte-proposition";
     texte.textContent = texteProposition;
 
     label.appendChild(input);
@@ -151,6 +171,9 @@ function mettreAJourProgression() {
     "Question " + (indexCourant + 1) + " sur " + questionsTentative.length +
     " — " + nombreReponses +
     (nombreReponses > 1 ? " réponses données" : " réponse donnée");
+
+  remplissageProgression.style.width =
+    (nombreReponses / questionsTentative.length) * 100 + "%";
 }
 
 function mettreAJourNavigation() {
@@ -218,6 +241,13 @@ function appreciationPourScore(score, total) {
 }
 
 function animerScore(score, total) {
+  anneauValeur.style.strokeDashoffset = circonferenceAnneau;
+
+  setTimeout(function () {
+    anneauValeur.style.strokeDashoffset =
+      circonferenceAnneau * (1 - score / total);
+  }, 100);
+
   let nombreAffiche = 0;
   const minuteur = setInterval(function () {
     scoreFinal.textContent = nombreAffiche + " / " + total;

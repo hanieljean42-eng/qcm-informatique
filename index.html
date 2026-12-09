@@ -4,11 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QCM Informatique — Révisez vos cours</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap"
+    rel="stylesheet"
+  />
   <link rel="stylesheet" href="style.css" />
 </head>
 
 <body>
+  <div class="fond-anime">
+    <span class="tache tache-1"></span>
+    <span class="tache tache-2"></span>
+    <span class="tache tache-3"></span>
+  </div>
+
   <header class="entete">
+    <div class="badge-entete">IUA — Licence 2 MIAGE</div>
     <h1>QCM Informatique</h1>
     <p class="sous-titre">Révisez vos cours — 10 questions tirées au hasard</p>
   </header>
@@ -36,7 +49,12 @@
 
     <section id="ecran-qcm" class="ecran" hidden>
 
-      <p id="texte-progression" class="texte-progression"></p>
+      <div class="bloc-progression">
+        <p id="texte-progression" class="texte-progression"></p>
+        <div class="piste-progression">
+          <div id="remplissage-progression" class="remplissage-progression"></div>
+        </div>
+      </div>
 
       <article class="carte-question">
         <h2 id="texte-question"></h2>
@@ -60,7 +78,22 @@
       <h2>Résultat</h2>
 
       <div class="carte-score">
-        <span id="score-final" class="score-final"></span>
+        <div class="anneau-score">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <linearGradient id="degrade-anneau" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="100%" stop-color="#22c55e" />
+              </linearGradient>
+            </defs>
+            <circle class="anneau-fond" cx="60" cy="60" r="52" />
+            <circle id="anneau-valeur" class="anneau-valeur" cx="60" cy="60" r="52" />
+          </svg>
+          <div class="score-centre">
+            <span id="score-final" class="score-final"></span>
+            <span class="score-label">votre score</span>
+          </div>
+        </div>
         <p id="appreciation" class="appreciation"></p>
       </div>
 
